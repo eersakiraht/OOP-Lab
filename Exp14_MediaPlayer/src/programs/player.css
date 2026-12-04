@@ -1,0 +1,27 @@
+/* Tharika sree R - 2117250020477 */
+
+.list-view{-fx-background-color:#181818;-fx-control-inner-background:#181818;}
+
+.list-cell{-fx-text-fill:white;-fx-padding:10;-fx-background-color:#181818;}
+
+.list-cell:filled:hover{-fx-background-color:#2a2a2a;}
+
+.list-cell:filled:selected{-fx-background-color:#333333;-fx-text-fill:#1DB954;}
+
+.button{-fx-background-color:#282828;-fx-text-fill:white;-fx-background-radius:20;-fx-cursor:hand;}
+
+.button:hover{-fx-background-color:#3e3e3e;}
+
+.round{-fx-font-size:16px;-fx-min-width:44;-fx-min-height:44;-fx-background-radius:22;}
+
+.main{-fx-background-color:#1DB954;-fx-text-fill:black;-fx-min-width:56;-fx-min-height:56;-fx-background-radius:28;}
+
+.main:hover{-fx-background-color:#1ed760;}
+
+.on{-fx-text-fill:#1DB954;}
+
+.label{-fx-text-fill:white;}
+
+.slider .track{-fx-background-color:#535353;}
+
+.slider .thumb{-fx-background-color:white;}
