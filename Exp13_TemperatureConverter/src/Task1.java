@@ -18,7 +18,7 @@ public class Task1 {
             String s = t.getText().trim();
             if (s.isEmpty()) { out.setText("Please enter a temperature value."); return; }
             try {
-                out.setText("Result: " + r(Double.parseDouble(s) * 9 / 5 + 32) + " °F");
+                out.setText("Result: " + r(Double.parseDouble(s) * 9 / 5 + 32) + " \u00B0F");
             } catch (NumberFormatException ex) {
                 out.setText("Invalid input! Please enter a numeric value.");
             }
@@ -28,7 +28,7 @@ public class Task1 {
             String s = t.getText().trim();
             if (s.isEmpty()) { out.setText("Please enter a temperature value."); return; }
             try {
-                out.setText("Result: " + r((Double.parseDouble(s) - 32) * 5 / 9) + " °C");
+                out.setText("Result: " + r((Double.parseDouble(s) - 32) * 5 / 9) + " \u00B0C");
             } catch (NumberFormatException ex) {
                 out.setText("Invalid input! Please enter a numeric value.");
             }
