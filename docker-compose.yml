@@ -1,0 +1,31 @@
+# OOP Lab - Tharika sree R - 2117250020477
+#
+#   docker compose build
+#   docker compose run --rm lab <experiment number>
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "6080:6080"   # GUI experiments in the browser
+      - "6081:6081"   # sound for the GUI experiments
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-ppassword"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  lab:
+    build: .
+    image: oop-lab
+    # share the database's network so the programs can use "localhost"
+    network_mode: "service:db"
+    depends_on:
+      db:
+        condition: service_healthy
+    stdin_open: true
+    tty: true

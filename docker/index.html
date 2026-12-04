@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OOP Lab - Tharika sree R - 2117250020477</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #121212; font-family: sans-serif; color: #fff; }
+  header { display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: #000; }
+  header span { flex: 1; color: #b3b3b3; font-size: 14px; }
+  button { background: #1DB954; color: #000; border: 0; border-radius: 20px;
+           padding: 8px 18px; font-weight: bold; cursor: pointer; }
+  button.off { background: #333; color: #fff; }
+  iframe { border: 0; width: 100%; height: calc(100% - 50px); display: block; }
+</style>
+</head>
+<body>
+<header>
+  <span>OOP Lab &middot; Tharika sree R &middot; 2117250020477</span>
+  <button id="sound">&#128264; Turn on sound</button>
+</header>
+<iframe src="vnc.html?autoconnect=true&amp;resize=scale&amp;reconnect=true&amp;reconnect_delay=1000"></iframe>
+<audio id="audio" preload="none"></audio>
+<script>
+  const btn = document.getElementById('sound');
+  const audio = document.getElementById('audio');
+  const url = () => 'http://' + location.hostname + ':6081/stream.mp3?t=' + Date.now();
+  let on = false;
+
+  function startAudio() {
+    audio.src = url();
+    audio.play().catch(() => {});
+  }
+  // keep the stream alive if it drops
+  audio.addEventListener('error', () => { if (on) setTimeout(startAudio, 1000); });
+  audio.addEventListener('ended', () => { if (on) setTimeout(startAudio, 500); });
+
+  btn.onclick = () => {
+    on = !on;
+    if (on) { startAudio(); btn.innerHTML = '&#128266; Sound on'; btn.classList.add('off'); }
+    else { audio.pause(); audio.removeAttribute('src'); audio.load();
+           btn.innerHTML = '&#128264; Turn on sound'; btn.classList.remove('off'); }
+  };
+</script>
+</body>
+</html>
