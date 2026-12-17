@@ -1,7 +1,7 @@
 # OOP Lab (CS23322)
 
-**Name:** Tharika sree R
-**Register Number:** 2117250020477
+**Name:** Tharika sree R  
+**Register Number:** 2117250020477  
 
 | No. | Experiment | Folder |
 |----:|------------|--------|
