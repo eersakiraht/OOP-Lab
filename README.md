@@ -3,9 +3,6 @@
 **Name:** Tharika sree R
 **Register Number:** 2117250020477
 
-Each `ExpN_...` folder is an Eclipse project with the program in `src/` and the outputs in `output/`.
-Open any folder on GitHub to see its program followed by its outputs.
-
 | No. | Experiment | Folder |
 |----:|------------|--------|
 | 1 | Sum of numbers from 1 to N | [Exp1_SumOfNumbers](Exp1_SumOfNumbers) |
